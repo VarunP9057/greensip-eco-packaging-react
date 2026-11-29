@@ -1,0 +1,579 @@
+/* ==========================================================================
+   GREENBOT AI — OFFICIAL UI STYLES
+   Strict Visual Identity: Warm Beige (#F3EBDD) and Forest Green (#354B32)
+   Zero additional accent colors.
+   ========================================================================== */
+
+:root {
+  --gb-beige: #F3EBDD;
+  --gb-beige-light: #FAF6EE;
+  --gb-beige-dark: #E4D8C3;
+  --gb-green: #354B32;
+  --gb-green-dark: #223220;
+  --gb-green-light: #446140;
+  --gb-text-dark: #354B32;
+  --gb-text-light: #F3EBDD;
+  --gb-radius: 20px;
+  --gb-shadow: 0 16px 40px rgba(53, 75, 50, 0.22);
+  --gb-font: inherit;
+}
+
+/* 1. Floating Launcher Button */
+.greenbot-launcher {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--gb-green);
+  color: var(--gb-beige);
+  border: 1px solid var(--gb-beige);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(53, 75, 50, 0.35);
+  cursor: pointer;
+  font-family: var(--gb-font);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.greenbot-launcher:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: var(--gb-green-dark);
+  box-shadow: 0 12px 30px rgba(53, 75, 50, 0.45);
+}
+
+.greenbot-launcher-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #A2C49A;
+  box-shadow: 0 0 6px #A2C49A;
+  animation: gb-pulse 2s infinite;
+}
+
+.greenbot-launcher-badge {
+  background: var(--gb-beige);
+  color: var(--gb-green);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 4px;
+}
+
+/* 2. Chat Window Container */
+.greenbot-window-wrap {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  height: 640px;
+  max-height: calc(100vh - 48px);
+  z-index: 10000;
+  background: var(--gb-beige);
+  border-radius: var(--gb-radius);
+  box-shadow: var(--gb-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid var(--gb-green);
+  animation: gb-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.greenbot-window-wrap.minimized {
+  height: 60px;
+}
+
+/* 3. Header */
+.greenbot-header {
+  background: var(--gb-green);
+  color: var(--gb-beige);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(243, 235, 221, 0.2);
+  user-select: none;
+}
+
+.greenbot-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.greenbot-avatar-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gb-beige);
+  color: var(--gb-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.greenbot-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.greenbot-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gb-beige);
+  line-height: 1.2;
+}
+
+.greenbot-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--gb-beige);
+  opacity: 0.9;
+}
+
+.greenbot-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #A2C49A;
+}
+
+.greenbot-status-dot.offline {
+  background: #d89e9e;
+}
+
+.greenbot-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.greenbot-header-btn {
+  background: transparent;
+  border: none;
+  color: var(--gb-beige);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  font-size: 13px;
+}
+
+.greenbot-header-btn:hover {
+  background: rgba(243, 235, 221, 0.15);
+}
+
+/* 4. Chat Body */
+.greenbot-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--gb-beige);
+}
+
+/* 5. Welcome Screen */
+.greenbot-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 12px 12px;
+  gap: 12px;
+}
+
+.greenbot-welcome-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--gb-green);
+  color: var(--gb-beige);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(53, 75, 50, 0.15);
+}
+
+.greenbot-welcome-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gb-green);
+  margin: 0;
+}
+
+.greenbot-welcome-desc {
+  font-size: 13px;
+  color: var(--gb-green);
+  opacity: 0.85;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 320px;
+}
+
+.greenbot-suggestions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: center;
+}
+
+.greenbot-chip {
+  background: var(--gb-beige-light);
+  color: var(--gb-green);
+  border: 1px solid var(--gb-green);
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.greenbot-chip:hover {
+  background: var(--gb-green);
+  color: var(--gb-beige);
+  transform: translateY(-1px);
+}
+
+/* 6. Message Rows */
+.greenbot-message-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 88%;
+}
+
+.greenbot-message-row.user {
+  align-self: flex-end;
+}
+
+.greenbot-message-row.bot {
+  align-self: flex-start;
+}
+
+.greenbot-bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.greenbot-message-row.user .greenbot-bubble {
+  background: var(--gb-green);
+  color: var(--gb-beige);
+  border-bottom-right-radius: 4px;
+}
+
+.greenbot-message-row.bot .greenbot-bubble {
+  background: var(--gb-beige-light);
+  color: var(--gb-green);
+  border: 1px solid rgba(53, 75, 50, 0.2);
+  border-bottom-left-radius: 4px;
+}
+
+.greenbot-timestamp {
+  font-size: 10px;
+  color: var(--gb-green);
+  opacity: 0.6;
+  margin-top: 2px;
+  align-self: flex-end;
+}
+
+/* 7. Product Cards & Carousel inside Chat */
+.greenbot-carousel-wrap {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 2px;
+  scroll-snap-type: x mandatory;
+}
+
+.greenbot-product-card {
+  flex: 0 0 200px;
+  background: var(--gb-beige-light);
+  border: 1.5px solid var(--gb-green);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.greenbot-product-img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  background: #E8DEC9;
+}
+
+.greenbot-product-info {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.greenbot-product-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gb-green);
+  line-height: 1.3;
+}
+
+.greenbot-product-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gb-green);
+}
+
+.greenbot-add-cart-btn {
+  margin-top: 6px;
+  background: var(--gb-green);
+  color: var(--gb-beige);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity 0.15s;
+}
+
+.greenbot-add-cart-btn:hover {
+  opacity: 0.9;
+}
+
+/* 8. Comparison Table */
+.greenbot-comparison-card {
+  background: var(--gb-beige-light);
+  border: 1px solid var(--gb-green);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 12px;
+  color: var(--gb-green);
+  margin-top: 6px;
+}
+
+.greenbot-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.greenbot-comparison-table th {
+  border-bottom: 1.5px solid var(--gb-green);
+  padding: 6px 4px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.greenbot-comparison-table td {
+  border-bottom: 1px solid rgba(53, 75, 50, 0.15);
+  padding: 6px 4px;
+  font-size: 11.5px;
+}
+
+/* 9. Action Cards */
+.greenbot-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.greenbot-action-btn {
+  background: var(--gb-green);
+  color: var(--gb-beige);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s;
+}
+
+.greenbot-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* 10. Source Citations */
+.greenbot-sources-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.greenbot-source-pill {
+  font-size: 10.5px;
+  color: var(--gb-green);
+  border: 1px solid rgba(53, 75, 50, 0.3);
+  background: rgba(243, 235, 221, 0.7);
+  padding: 2px 8px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.greenbot-source-pill:hover {
+  background: var(--gb-green);
+  color: var(--gb-beige);
+}
+
+/* 11. Feedback Buttons */
+.greenbot-feedback-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.greenbot-feedback-btn {
+  background: transparent;
+  border: 1px solid rgba(53, 75, 50, 0.2);
+  color: var(--gb-green);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.greenbot-feedback-btn:hover {
+  background: var(--gb-green);
+  color: var(--gb-beige);
+}
+
+/* 12. Typing Indicator */
+.greenbot-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  background: var(--gb-beige-light);
+  border: 1px solid rgba(53, 75, 50, 0.2);
+  border-radius: 16px;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+
+.greenbot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gb-green);
+  animation: gb-typing 1.4s infinite ease-in-out;
+}
+
+.greenbot-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.greenbot-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* 13. Input Area */
+.greenbot-input-form {
+  padding: 12px 14px;
+  background: var(--gb-beige-light);
+  border-top: 1px solid rgba(53, 75, 50, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.greenbot-input {
+  flex: 1;
+  background: var(--gb-beige);
+  border: 1px solid var(--gb-green);
+  border-radius: 20px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--gb-green);
+  outline: none;
+  resize: none;
+  line-height: 1.4;
+}
+
+.greenbot-input::placeholder {
+  color: var(--gb-green);
+  opacity: 0.6;
+}
+
+.greenbot-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gb-green);
+  color: var(--gb-beige);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.greenbot-send-btn:hover {
+  transform: scale(1.05);
+}
+
+.greenbot-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Animations */
+@keyframes gb-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gb-pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(162, 196, 154, 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(162, 196, 154, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(162, 196, 154, 0); }
+}
+
+@keyframes gb-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
