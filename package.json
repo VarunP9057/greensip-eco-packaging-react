@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "deploy": "node scripts/deploy.js",
     "preview": "vite preview",
     "server": "node server/index.js",
     "server:mongo": "node server/index.js",
